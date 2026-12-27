@@ -1,0 +1,17 @@
+
+</div><div hidden id="empty">没有找到匹配的文章。<button>清除筛选</button></div>
+<footer><span>@@ACCOUNT@@　/　本地归档</span><a href="#">返回顶部 ↑</a></footer>
+</main><script>
+const el=s=>document.querySelector(s),list=el('#articles'),items=[...list.querySelectorAll('article')],q=el('#search'),ys=[...document.querySelectorAll('.years button')];
+let year='全部',desc=true;
+const clean=s=>s.replace(/\s/g,'').toLowerCase();
+function show(){
+ const k=clean(q.value);let n=0;
+ for(const a of items){a.hidden=!(year==='全部'||year===a.dataset.year)||!clean(a.querySelector('h2').textContent+a.querySelector('span[hidden]').textContent).includes(k);if(!a.hidden)n++}
+ el('#count').textContent=n+' 篇';el('#empty').hidden=!!n;
+ for(const y of ys)y.setAttribute('aria-pressed',String(y.textContent===year))
+}
+for(const b of ys)b.onclick=()=>{year=b.textContent;show()};
+el('.sort').onclick=()=>{desc=!desc;el('.sort').textContent=desc?'最新在前 ↓':'最早在前 ↑';list.append(...items.reverse())};
+el('#empty button').onclick=()=>{year='全部';q.value='';show()};q.oninput=show;show();
+</script></body></html>

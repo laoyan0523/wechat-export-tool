@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+if ! test -x .venv/bin/python; then
+    echo "请先运行 uv venv .venv 和 uv pip install --python .venv/bin/python -r requirements.txt" >&2
+    exit 1
+fi
+exec .venv/bin/python wechat.py "$@"
